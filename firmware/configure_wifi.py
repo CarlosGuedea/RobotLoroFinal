@@ -10,7 +10,7 @@ def configure(ssid, password, backend_host, backend_port=8000):
                f"constexpr char WIFI_PASSWORD[] = {json.dumps(password)};\n"
                f"constexpr char BACKEND_HOST[] = {json.dumps(backend_host)};\n"
                f"constexpr unsigned short BACKEND_PORT = {int(backend_port)};\n")
-    for folder in ("prueba_boton", "esp32_sensores", "esp32cam_web"):
+    for folder in ("esp32_sensores", "esp32cam_web"):
         target = Path(__file__).resolve().parent / folder / "wifi_config.h"
         target.write_text(content)
         target.chmod(0o600)

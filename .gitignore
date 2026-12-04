@@ -7,3 +7,4 @@ LorBot_API_y_firmware/
 LorBot_API_y_firmware.zip
 firmware/**/wifi_config.h
 .env.local
+.playwright-cli/
