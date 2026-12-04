@@ -122,7 +122,7 @@ def create_app():
 
     def read_sensor_reading():
         req = Request(sensor_url + "/readings", headers={"Accept": "application/json"})
-        with build_opener(ProxyHandler({})).open(req, timeout=2) as response:
+        with build_opener(ProxyHandler({})).open(req, timeout=4) as response:
             raw = response.read(16 * 1024 + 1)
         if len(raw) > 16 * 1024:
             raise ValueError("La respuesta del sensor es demasiado grande.")
@@ -138,7 +138,7 @@ def create_app():
         body = json.dumps({"state": state}, separators=(",", ":")).encode()
         req = Request(sensor_url + "/display", data=body,
                       headers={"Content-Type": "application/json"}, method="POST")
-        with build_opener(ProxyHandler({})).open(req, timeout=0.5) as response:
+        with build_opener(ProxyHandler({})).open(req, timeout=3) as response:
             if response.status != 200:
                 raise OSError(f"La pantalla ESP32 respondió HTTP {response.status}.")
 

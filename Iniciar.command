@@ -2,6 +2,7 @@
 set -e
 
 cd "$(dirname "$0")"
+[ -f .env.local ] && source .env.local
 python3 -m venv .venv
 if ! cmp -s requirements.txt .venv/installed-requirements.txt; then
     .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt

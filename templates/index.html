@@ -41,24 +41,13 @@
   ::selection { background: #addfb4; color: var(--loro-950); }
   [hidden] { display: none !important; }
   .app-shell { min-height: 100vh; }
-  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; width: 248px; flex-direction: column; padding: 26px 16px 18px; background: var(--loro-900); color: #e6f3e8; }
-  .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 28px; text-decoration: none; }
-  .brand-mark { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 13px; background: rgb(255 255 255 / 8%); }
-  .brand-mark svg { width: 38px; height: 38px; }
-  .brand-name { display: grid; line-height: 1.18; }
-  .brand-name strong { font-size: 16px; font-weight: 800; letter-spacing: -.025em; }
-  .brand-name span { margin-top: 4px; color: #9fc4a6; font-size: 11px; font-weight: 600; }
-  .nav-heading { margin: 0 12px 8px; color: #9fc4a6; font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-  .nav-link { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 12px; border-radius: 9px; color: #e6f3e8; background: rgb(255 255 255 / 8%); box-shadow: inset 3px 0 0 var(--pico-400); font-size: 13px; font-weight: 700; text-decoration: none; }
-  .nav-link svg { width: 18px; height: 18px; }
-  .sidebar-note { display: flex; align-items: center; gap: 11px; margin-top: auto; padding: 14px 12px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 12px; background: rgb(255 255 255 / 5%); }
-  .sidebar-note svg { width: 19px; height: 19px; flex: none; color: var(--pico-400); }
-  .sidebar-note div { display: grid; line-height: 1.4; }
-  .sidebar-note strong { font-size: 12px; }
-  .sidebar-note span { color: #9fc4a6; font-size: 12px; }
-  .app-main { min-height: 100vh; margin-left: 248px; }
+  .app-main { min-height: 100vh; }
   .topbar { position: sticky; top: 0; z-index: 20; display: flex; height: 66px; align-items: center; justify-content: space-between; padding: 0 clamp(22px, 4vw, 48px); border-bottom: 1px solid var(--border); background: rgb(245 248 243 / 94%); backdrop-filter: blur(12px); }
-  .breadcrumb { color: var(--muted-foreground); font-size: 12px; font-weight: 600; }
+  .topbar-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .topbar-brand-mark { width: 42px; height: 42px; flex: none; padding: 3px; border-radius: 13px; background: #e3eee3; }
+  .topbar-brand-name { display: grid; line-height: 1.15; }
+  .topbar-brand-name strong { color: var(--foreground); font-size: 16px; font-weight: 800; letter-spacing: -.025em; }
+  .topbar-brand-name span { margin-top: 3px; color: var(--muted-foreground); font-size: 11px; font-weight: 600; }
   .topbar-label { display: inline-flex; align-items: center; gap: 8px; color: var(--loro-800); font-size: 12px; font-weight: 700; }
   .topbar-label svg { width: 16px; height: 16px; color: var(--loro-600); }
   .page-content { width: min(100%, 1420px); margin: 0 auto; padding: 36px clamp(22px, 4vw, 48px) 56px; }
@@ -66,13 +55,8 @@
   h1, h2, p { margin-top: 0; }
   h1 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 36px); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
   .page-header p { max-width: 66ch; margin-bottom: 0; color: var(--muted-foreground); font-size: 14px; }
-  .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: stretch; gap: 22px; margin: 0; }
-  .capture-card { position: relative; isolation: isolate; overflow: hidden; padding: clamp(21px, 2.4vw, 30px); border-radius: 16px; background: linear-gradient(160deg, var(--loro-800), var(--loro-900) 58%, var(--loro-950)); color: #fff; box-shadow: 0 14px 32px -20px rgb(7 34 18 / 75%); }
-  .capture-card::before { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(circle, rgb(255 255 255 / 7%) 1px, transparent 1.3px); background-size: 18px 18px; content: ''; opacity: .65; }
-  .capture-card::after { position: absolute; z-index: -1; top: -125px; right: -100px; width: 280px; height: 280px; border-radius: 50%; background: rgb(255 198 41 / 11%); filter: blur(55px); content: ''; }
-  .capture-title { margin-bottom: 5px; font-size: 19px; font-weight: 750; letter-spacing: -.025em; }
-  .capture-description { max-width: 42ch; margin-bottom: 21px; color: #c7dfcc; font-size: 13px; }
-  .capture-action { display: flex; width: 100%; min-height: 68px; align-items: center; gap: 13px; padding: 10px 15px; border: 0; border-radius: 13px; background: var(--pico-400); color: #3d2a00; box-shadow: 0 8px 24px -9px rgb(245 168 0 / 60%); cursor: pointer; text-align: left; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+  .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 0; }
+  .capture-action { display: flex; width: auto; min-height: 58px; flex: none; align-items: center; gap: 13px; padding: 9px 15px; border: 0; border-radius: 13px; background: var(--pico-400); color: #3d2a00; box-shadow: 0 8px 24px -9px rgb(245 168 0 / 60%); cursor: pointer; text-align: left; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
   .capture-action:hover:not(:disabled) { transform: translateY(-2px); background: #ffd866; box-shadow: 0 12px 26px -9px rgb(245 168 0 / 65%); }
   .capture-action:active:not(:disabled) { transform: translateY(0); }
   .capture-action:disabled { cursor: wait; opacity: .58; }
@@ -82,33 +66,32 @@
   .capture-copy strong { font-size: 13px; font-weight: 800; }
   .capture-copy span { margin-top: 4px; color: #684800; font-size: 12px; font-weight: 600; }
   .capture-arrow { width: 19px; height: 19px; flex: none; margin-left: auto; }
-  .capture-status { min-height: 20px; margin: 9px 2px 17px; color: #e1f1e4; font-size: 12px; }
+  .capture-status { min-height: 20px; margin: 9px 2px 14px; color: var(--muted-foreground); font-size: 13px; }
   .capture-status[data-state="success"], .capture-status[data-state="negative"] { padding: 10px 12px; border-radius: 9px; font-size: 14px; font-weight: 800; }
-  .capture-status[data-state="success"] { background: rgb(40 135 76 / 34%); color: #d9ffe4; }
-  .capture-status[data-state="negative"] { background: rgb(158 48 52 / 38%); color: #ffe0e0; }
-  .capture-status[data-state="error"] { color: #ffd0d0; }
+  .capture-status[data-state="success"] { background: #e8f5ea; color: #155e36; }
+  .capture-status[data-state="negative"], .capture-status[data-state="error"] { background: #fbe8e8; color: #932f35; }
   .capture-status:empty { min-height: 0; margin-bottom: 14px; }
-  .metrics-title { margin: 0 0 11px; color: #e1f1e4; font-size: 12px; font-weight: 700; }
-  .readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-  .metric { display: grid; min-width: 0; gap: 7px; padding: 13px 14px 12px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 12px; background: rgb(255 255 255 / 8%); }
-  .metric-label { color: #d6f0d9; font-size: 12px; font-weight: 700; }
+  .sensor-annex { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sensor-annex-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+  .metrics-title { margin: 0; color: var(--foreground); font-size: 14px; font-weight: 750; }
+  .readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  .metric { display: grid; min-width: 0; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 11px; background: #f8faf7; }
+  .metric-label { color: var(--muted-foreground); font-size: 12px; font-weight: 700; }
   .metric-value { display: flex; align-items: baseline; gap: 6px; }
-  .metric input { width: 100%; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: white; font-size: clamp(22px, 2.5vw, 30px); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.04em; }
-  .metric input::placeholder { color: #bbd4c1; font-size: 15px; font-weight: 600; letter-spacing: -.01em; opacity: 1; }
+  .metric input { width: 100%; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--foreground); font-size: clamp(20px, 2vw, 26px); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.04em; }
+  .metric input::placeholder { color: #88968b; font-size: 13px; font-weight: 600; letter-spacing: -.01em; opacity: 1; }
   .metric input:focus-visible { outline: none; }
-  .metric-unit { flex: none; color: #bbd4c1; font-size: 12px; font-weight: 700; }
-  .sensor-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 14%); }
-  .humidity-reading { display: flex; align-items: baseline; gap: 7px; color: #c7dfcc; font-size: 13px; }
-  .humidity-reading strong { color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .metric-unit { flex: none; color: var(--muted-foreground); font-size: 12px; font-weight: 700; }
+  .humidity-value { display: flex; align-items: baseline; gap: 5px; color: var(--foreground); font-size: clamp(20px, 2vw, 26px); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.04em; }
   .status { margin: 0; font-size: 12px; }
-  #sensor-status { color: #c7dfcc; }
-  .photo-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 10px 28px -24px rgb(16 38 26 / 45%); }
-  .photo-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .photo-card-head h2 { margin-bottom: 4px; font-size: 16px; font-weight: 750; letter-spacing: -.02em; }
+  #sensor-status { color: var(--muted-foreground); text-align: right; }
+  .photo-card { display: flex; min-width: 0; flex-direction: column; padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 10px 28px -24px rgb(16 38 26 / 45%); }
+  .photo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 7px; }
+  .photo-card-head h2 { margin-bottom: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
   .photo-card-head p { margin-bottom: 0; color: var(--muted-foreground); font-size: 12px; }
   .photo-icon { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 10px; background: var(--muted); color: var(--loro-700); }
   .photo-icon svg { width: 18px; height: 18px; }
-  .photo-frame { position: relative; display: grid; width: 100%; min-height: 250px; flex: 1; place-items: center; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at center, #1f3a2a, #0b140f); aspect-ratio: 4 / 3; }
+  .photo-frame { position: relative; display: grid; width: 100%; height: clamp(320px, 52vw, 640px); max-height: 68vh; min-height: 280px; flex: none; place-items: center; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at center, #1f3a2a, #0b140f); }
   .photo-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: reveal .75s cubic-bezier(.2,.8,.2,1) both; }
   .photo-placeholder { display: grid; justify-items: center; gap: 9px; padding: 24px; color: #d6f0d9; text-align: center; }
   .photo-frame:has(#preview:not([hidden])) .photo-placeholder { display: none; }
@@ -121,44 +104,49 @@
   .classify-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--loro-800); }
   .classify-button:disabled { cursor: not-allowed; opacity: .44; }
   .classify-button svg { width: 17px; height: 17px; }
-  output { display: block; margin-top: 12px; padding: 13px 15px; border-radius: 10px; background: var(--muted); color: var(--muted-foreground); font-size: 15px; font-weight: 750; overflow-wrap: anywhere; }
-  output:empty { display: none; }
-  output[data-state="pending"] { color: var(--loro-700); }
-  output[data-state="success"] { background: #e8f5ea; color: #155e36; }
-  output[data-state="negative"] { background: #fbe8e8; color: #932f35; }
-  output[data-state="error"] { background: #fbe8e8; color: #a53135; }
+  .success-dialog { width: min(460px, calc(100vw - 32px)); margin: auto; padding: 30px; border: 1px solid #b5d9bc; border-radius: 20px; background: #f8fcf7; color: var(--foreground); text-align: center; box-shadow: 0 24px 80px rgb(8 38 18 / 28%); }
+  .success-dialog::backdrop { background: rgb(9 30 17 / 58%); backdrop-filter: blur(3px); }
+  .success-dialog[data-state="negative"] { border-color: #e5b7b7; background: #fff8f8; }
+  .success-dialog-mark { display: grid; width: 76px; height: 76px; margin: 0 auto 15px; place-items: center; border-radius: 22px; background: #e2f0e2; }
+  .success-dialog[data-state="negative"] .success-dialog-mark { background: #fbe8e8; }
+  .success-dialog-mark svg { width: 66px; height: 66px; }
+  .success-dialog-kicker { margin-bottom: 5px; color: var(--loro-700); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .success-dialog[data-state="negative"] .success-dialog-kicker { color: #932f35; }
+  .success-dialog h2 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 30px); letter-spacing: -.035em; }
+  .success-dialog p:not(.success-dialog-kicker) { margin-bottom: 20px; color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
+  .success-dialog button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--loro-700); color: #fff; cursor: pointer; font: inherit; font-size: 14px; font-weight: 750; }
+  .success-dialog button:hover { background: var(--loro-800); }
+  .success-dialog[data-state="negative"] button { background: #932f35; }
+  .success-dialog[data-state="negative"] button:hover { background: #7e252b; }
   @keyframes reveal { from { opacity: 0; filter: blur(10px) saturate(.3); transform: scale(.96); } to { opacity: 1; filter: none; transform: none; } }
   @media (max-width: 980px) {
-    .sidebar { width: 220px; }
-    .app-main { margin-left: 220px; }
     .page-content { padding-inline: 24px; }
     .workspace-grid { grid-template-columns: minmax(0, 1fr); }
-    .capture-card { order: 0; }
-    .photo-card { order: 1; }
     .photo-frame { min-height: 280px; max-height: 52vh; }
   }
   @media (max-width: 700px) {
-    .sidebar { position: static; width: auto; min-height: 70px; flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 18px; }
-    .brand { padding: 0; }
-    .brand-mark { width: 40px; height: 40px; }
-    .brand-mark svg { width: 34px; height: 34px; }
-    .nav-heading, .sidebar-note { display: none; }
-    .nav-link { min-height: 38px; padding: 0 10px; font-size: 12px; }
-    .app-main { margin-left: 0; }
     .topbar { height: 48px; padding-inline: 18px; }
+    .topbar-brand-mark { width: 34px; height: 34px; padding: 2px; border-radius: 10px; }
+    .topbar-brand-name strong { font-size: 14px; }
+    .topbar-brand-name span { font-size: 10px; }
+    .topbar-label { font-size: 11px; }
     .page-content { padding: 26px 16px 36px; }
     .page-header { margin-bottom: 20px; }
     .page-header p { font-size: 13px; }
     .workspace-grid { gap: 14px; }
-    .capture-card, .photo-card { padding: 18px; border-radius: 14px; }
-    .capture-title { font-size: 18px; }
+    .photo-card { padding: 18px; border-radius: 14px; }
+    .photo-card-head { align-items: stretch; flex-direction: column; gap: 12px; }
+    .capture-action { width: 100%; }
+    .sensor-annex-head { align-items: flex-start; flex-direction: column; }
+    #sensor-status { text-align: left; }
+    .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .humidity-metric { grid-column: 1 / -1; }
     .readings { gap: 8px; }
     .metric { padding: 11px 10px; }
     .metric-label { font-size: 12px; }
     .metric input { font-size: 23px; }
     .metric input::placeholder { font-size: 12px; }
-    .sensor-footer { align-items: flex-start; flex-direction: column; }
-    .photo-frame { min-height: 220px; }
+    .photo-frame { height: clamp(260px, 72vw, 440px); min-height: 220px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -167,36 +155,19 @@
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="#prediction-form" aria-label="StudyBot Loro, evaluar espacio">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
+  <div class="app-main">
+    <header class="topbar">
+      <a class="topbar-brand" href="#prediction-form" aria-label="StudyBot Loro · UdeC, evaluar espacio">
+        <span class="topbar-brand-mark" aria-hidden="true"><svg viewBox="0 0 120 120">
           <path d="M53 27C48 15 55 7 62 5c-2 8 2 13 4 22Z" fill="#4fb45e"/><path d="M60 26c2-12 10-16 17-14-6 4-7 10-9 17Z" fill="#2e9a41"/>
           <ellipse cx="47" cy="110" rx="8" ry="3.5" fill="#f28c28"/><ellipse cx="73" cy="110" rx="8" ry="3.5" fill="#f28c28"/>
           <ellipse cx="60" cy="66" rx="42" ry="44" fill="#2e9a41"/><ellipse cx="60" cy="72" rx="34" ry="36" fill="#4fb45e" opacity=".35"/>
           <rect x="28" y="33" width="64" height="54" rx="22" fill="#fff7e8"/><rect x="36" y="47" width="48" height="26" rx="7" fill="#15201a"/>
           <g fill="#67e8f9"><rect x="46" y="54" width="7" height="12" rx="3.5"/><rect x="67" y="54" width="7" height="12" rx="3.5"/></g>
           <path d="M50 75q10-5 20 0-3 12-10 18-7-6-10-18Z" fill="#ffc629" stroke="#d98a00" stroke-width="1.5"/>
-        </svg>
-      </span>
-      <span class="brand-name"><strong>StudyBot</strong><span>Loro · UdeC</span></span>
-    </a>
-    <p class="nav-heading">Espacio de trabajo</p>
-    <nav aria-label="Principal">
-      <a class="nav-link" href="#prediction-form" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
-        Evaluar espacio
+        </svg></span>
+        <span class="topbar-brand-name"><strong>StudyBot</strong><span>Loro · UdeC</span></span>
       </a>
-    </nav>
-    <div class="sidebar-note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg>
-      <div><strong>Lectura ambiental</strong><span>DHT22 · INMP441 · OV2640</span></div>
-    </div>
-  </aside>
-
-  <div class="app-main">
-    <header class="topbar">
-      <span class="breadcrumb">LorBot <span aria-hidden="true">/</span> Evaluación</span>
       <span class="topbar-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15.8 15.8 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 3.2a6 6 0 0 1 8 0M12 19h.01"/></svg> Panel local</span>
     </header>
 
@@ -207,33 +178,24 @@
       </header>
 
       <form id="prediction-form" class="workspace-grid">
-        <section class="capture-card" aria-labelledby="capture-title">
-          <h2 id="capture-title" class="capture-title">Captura el espacio</h2>
-          <p class="capture-description">La ESP32-CAM toma la foto; el DHT22 y el INMP441 completan la medición.</p>
-
-          <button id="take-photo" class="capture-action" type="button">
-            <span class="shutter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M14 3h7v7M21 3l-8 8"/><circle cx="10" cy="12" r="2.5"/></svg></span>
-            <span class="capture-copy"><strong>Tomar foto con ESP32-CAM</strong><span>Solicitar una captura nueva</span></span>
-            <svg class="capture-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </button>
-          <p id="capture-status" class="capture-status" role="status" aria-live="polite"></p>
-
-          <p class="metrics-title">Lecturas de sensores</p>
-          <div class="readings">
-            <label class="metric"><span class="metric-label">Temperatura</span><span class="metric-value"><input name="temperature_c" type="number" step="any" placeholder="Esperando DHT22…" readonly required><span class="metric-unit">°C</span></span></label>
-            <label class="metric"><span class="metric-label">Ruido</span><span class="metric-value"><input name="sound_dbfs" type="number" step="any" placeholder="Esperando INMP441…" readonly required><span class="metric-unit">dBFS</span></span></label>
-          </div>
-          <div class="sensor-footer">
-            <p class="humidity-reading">Humedad <strong><span id="humidity">—</span></strong></p>
-            <p id="sensor-status" class="status" role="status" aria-live="polite">Conectando con sensores…</p>
-          </div>
-        </section>
-
         <section class="photo-card" aria-labelledby="photo-title">
           <div class="photo-card-head">
-            <div><h2 id="photo-title">Lo que vio el loro</h2><p>La vista previa de la cámara aparecerá aquí.</p></div>
-            <span class="photo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 3h6v6m0-6-9 9"/><circle cx="10" cy="13" r="2.5"/></svg></span>
+            <div><h2 id="photo-title">Foto del espacio</h2><p>La ESP32-CAM toma la foto; los sensores completan la medición.</p></div>
+            <button id="take-photo" class="capture-action" type="button">
+              <span class="shutter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M14 3h7v7M21 3l-8 8"/><circle cx="10" cy="12" r="2.5"/></svg></span>
+              <span class="capture-copy"><strong>Tomar foto con ESP32-CAM</strong><span>Solicitar una captura nueva</span></span>
+              <svg class="capture-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
           </div>
+          <p id="capture-status" class="capture-status" role="status" aria-live="polite"></p>
+          <section class="sensor-annex" aria-labelledby="sensor-title">
+            <div class="sensor-annex-head"><h3 id="sensor-title" class="metrics-title">Lecturas de sensores</h3><p id="sensor-status" class="status" role="status" aria-live="polite">Conectando con sensores…</p></div>
+            <div class="readings">
+              <label class="metric"><span class="metric-label">Temperatura</span><span class="metric-value"><input name="temperature_c" type="number" step="any" placeholder="Esperando DHT22…" readonly required><span class="metric-unit">°C</span></span></label>
+              <label class="metric"><span class="metric-label">Ruido</span><span class="metric-value"><input name="sound_dbfs" type="number" step="any" placeholder="Esperando INMP441…" readonly required><span class="metric-unit">dBFS</span></span></label>
+              <div class="metric humidity-metric"><span class="metric-label">Humedad</span><strong class="humidity-value"><span id="humidity">—</span></strong></div>
+            </div>
+          </section>
           <div class="photo-frame">
             <img id="preview" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAA=" alt="Vista previa de la foto" hidden>
             <div class="photo-placeholder" id="photo-empty">
@@ -244,16 +206,32 @@
           </div>
           <p class="source-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>La clasificación requiere la foto y lecturas válidas de temperatura y ruido.</p>
           <button class="classify-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zM19 14l1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1z"/></svg>Clasificar espacio</button>
-          <output id="result" aria-live="polite"></output>
         </section>
       </form>
+      <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-dialog-title" aria-describedby="success-dialog-detail">
+        <div class="success-dialog-mark" aria-hidden="true"><svg viewBox="0 0 120 120">
+          <path d="M53 27C48 15 55 7 62 5c-2 8 2 13 4 22Z" fill="#4fb45e"/><path d="M60 26c2-12 10-16 17-14-6 4-7 10-9 17Z" fill="#2e9a41"/>
+          <ellipse cx="47" cy="110" rx="8" ry="3.5" fill="#f28c28"/><ellipse cx="73" cy="110" rx="8" ry="3.5" fill="#f28c28"/>
+          <ellipse cx="60" cy="66" rx="42" ry="44" fill="#2e9a41"/><ellipse cx="60" cy="72" rx="34" ry="36" fill="#4fb45e" opacity=".35"/>
+          <rect x="28" y="33" width="64" height="54" rx="22" fill="#fff7e8"/><rect x="36" y="47" width="48" height="26" rx="7" fill="#15201a"/>
+          <g fill="#67e8f9"><rect x="46" y="54" width="7" height="12" rx="3.5"/><rect x="67" y="54" width="7" height="12" rx="3.5"/></g>
+          <path d="M50 75q10-5 20 0-3 12-10 18-7-6-10-18Z" fill="#ffc629" stroke="#d98a00" stroke-width="1.5"/>
+        </svg></div>
+        <p id="success-dialog-kicker" class="success-dialog-kicker">Resultado de clasificación</p>
+        <h2 id="success-dialog-title">¡Lugar adecuado para estudiar!</h2>
+        <p id="success-dialog-detail"></p>
+        <form method="dialog"><button type="submit" autofocus>Continuar</button></form>
+      </dialog>
     </main>
   </div>
 </div>
 <script>
   const form = document.querySelector('#prediction-form');
   const preview = document.querySelector('#preview');
-  const result = document.querySelector('#result');
+  const successDialog = document.querySelector('#success-dialog');
+  const dialogKicker = document.querySelector('#success-dialog-kicker');
+  const dialogTitle = document.querySelector('#success-dialog-title');
+  const dialogDetail = document.querySelector('#success-dialog-detail');
   const captureButton = document.querySelector('#take-photo');
   const captureStatus = document.querySelector('#capture-status');
   const sensorStatus = document.querySelector('#sensor-status');
@@ -267,6 +245,15 @@
   let classifying = false;
   const automaticClassifications = new Set();
   let refreshingLatestPhoto = false;
+
+  function showResult(state, title, detail) {
+    if (state !== 'success' && state !== 'negative') return;
+    successDialog.dataset.state = state;
+    dialogKicker.textContent = state === 'success' ? 'Clasificación exitosa' : 'Resultado de clasificación';
+    dialogTitle.textContent = title;
+    dialogDetail.textContent = detail;
+    if (!successDialog.open) successDialog.showModal();
+  }
 
   function updateActions() {
     captureButton.disabled = capturing || classifying;
@@ -289,8 +276,7 @@
   async function showAutomaticClassification(captureId) {
     if (automaticClassifications.has(captureId)) return;
     automaticClassifications.add(captureId);
-    result.dataset.state = 'pending';
-    result.textContent = 'Clasificando automáticamente…';
+    showResult('pending', 'Clasificando automáticamente…', 'Analizando la foto con las lecturas de los sensores.');
     captureStatus.dataset.state = 'pending';
     captureStatus.textContent = 'Clasificando automáticamente…';
     try {
@@ -303,11 +289,17 @@
           continue;
         }
         if (response.status === 410) {
-          if (captureId === lastCaptureId) {
-            result.textContent = '';
-            captureStatus.textContent = '';
-            captureStatus.dataset.state = '';
-          }
+          if (captureId !== lastCaptureId) return;
+          const formData = new FormData(form);
+          formData.set('image', cameraPhoto, cameraPhoto.name);
+          const retry = await fetch('/predict', { method: 'POST', body: formData });
+          const retryData = await retry.json();
+          if (!retry.ok) throw new Error(retryData.error || 'No se pudo clasificar la foto.');
+          const state = retryData.prediction === 'Apto' ? 'success' : 'negative';
+          const label = retryData.prediction === 'Apto' ? 'Apto para estudiar' : 'No apto para estudiar';
+          showResult(state, label, `${retryData.temperature_c} °C · ${retryData.sound_dbfs} dBFS`);
+          captureStatus.dataset.state = state;
+          captureStatus.textContent = `Clasificación automática: ${label}.`;
           return;
         }
         if (!response.ok) throw new Error(data.error || 'No se pudo obtener la clasificación.');
@@ -315,10 +307,9 @@
         const complete = data.status === 'complete';
         const state = complete ? (data.prediction === 'Apto' ? 'success' : 'negative') : 'error';
         const label = data.prediction === 'Apto' ? 'Apto para estudiar' : 'No apto para estudiar';
-        result.dataset.state = state;
-        result.textContent = complete
-          ? `Resultado: ${label} · ${data.temperature_c} °C · ${data.sound_dbfs} dBFS`
-          : (data.error || 'No se pudo completar la clasificación automática.');
+        showResult(state, complete ? label : 'No se pudo clasificar',
+          complete ? `${data.temperature_c} °C · ${data.sound_dbfs} dBFS`
+            : (data.error || 'No se pudo completar la clasificación automática.'));
         captureStatus.dataset.state = state;
         captureStatus.textContent = complete
           ? `Clasificación automática: ${label}.`
@@ -328,8 +319,7 @@
       throw new Error('La clasificación automática tardó demasiado.');
     } catch (error) {
       if (captureId !== lastCaptureId) return;
-      result.dataset.state = 'error';
-      result.textContent = error.message;
+      showResult('error', 'No se pudo clasificar', error.message);
       captureStatus.dataset.state = 'error';
       captureStatus.textContent = error.message;
     } finally {
@@ -431,19 +421,20 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!cameraPhoto) {
-      result.dataset.state = 'error';
-      result.textContent = 'Toma una foto con la ESP32-CAM.';
+      captureStatus.dataset.state = 'error';
+      captureStatus.textContent = 'Presiona “Tomar foto con ESP32-CAM” para continuar.';
       return;
     }
     if (!sensorReady) {
-      result.dataset.state = 'error';
-      result.textContent = 'Se necesitan lecturas válidas del DHT22 y del INMP441.';
+      captureStatus.dataset.state = 'error';
+      captureStatus.textContent = 'Se necesitan lecturas recientes del DHT22 y del INMP441.';
       return;
     }
     classifying = true;
     updateActions();
-    result.dataset.state = 'pending';
-    result.textContent = 'Clasificando…';
+    showResult('pending', 'Clasificando…', 'Analizando la foto con las lecturas de los sensores.');
+    captureStatus.dataset.state = 'pending';
+    captureStatus.textContent = 'Clasificando…';
     try {
       const formData = new FormData(form);
       formData.set('image', cameraPhoto, cameraPhoto.name);
@@ -453,11 +444,15 @@
       }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'No se pudo clasificar la foto.');
-      result.dataset.state = data.prediction === 'Apto' ? 'success' : 'negative';
-      result.textContent = `Resultado: ${data.prediction === 'Apto' ? 'Apto para estudiar' : 'No apto para estudiar'} · ${data.temperature_c} °C · ${data.sound_dbfs} dBFS`;
+      const state = data.prediction === 'Apto' ? 'success' : 'negative';
+      const label = data.prediction === 'Apto' ? 'Apto para estudiar' : 'No apto para estudiar';
+      showResult(state, label, `${data.temperature_c} °C · ${data.sound_dbfs} dBFS`);
+      captureStatus.dataset.state = state;
+      captureStatus.textContent = `Clasificación: ${label}.`;
     } catch (error) {
-      result.dataset.state = 'error';
-      result.textContent = error.message;
+      showResult('error', 'No se pudo clasificar', error.message);
+      captureStatus.dataset.state = 'error';
+      captureStatus.textContent = error.message;
     } finally {
       classifying = false;
       updateActions();
